@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Modern Login Website</title>
+<title>ShopHub - Online Shopping</title>
 
 <style>
 * {
@@ -14,418 +14,578 @@
     font-family: Arial, sans-serif;
 }
 
+:root {
+    --primary: #7257f5;
+    --secondary: #ff6584;
+    --bg: #f5f6ff;
+    --card: #ffffff;
+    --text: #222;
+}
+
 body {
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: linear-gradient(120deg,#667eea,#764ba2,#ff758c);
-    background-size: 300% 300%;
-    animation: bg 10s infinite alternate;
-    padding: 20px;
-    transition: 0.3s;
-}
-
-@keyframes bg {
-    0% {background-position: 0% 50%;}
-    100% {background-position: 100% 50%;}
-}
-
-.container {
-    width: 400px;
-    max-width: 100%;
-    padding: 35px;
-    border-radius: 20px;
-    background: white;
-    box-shadow: 0 15px 40px #0003;
-    animation: appear 0.6s ease;
-}
-
-@keyframes appear {
-    from {opacity: 0; transform: translateY(30px);}
-    to {opacity: 1; transform: translateY(0);}
-}
-
-h1 {
-    text-align: center;
-    margin-bottom: 10px;
-    color: #333;
-}
-
-.subtitle {
-    text-align: center;
-    color: #888;
-    margin-bottom: 25px;
-}
-
-.input-group {
-    margin-bottom: 18px;
-}
-
-.input-group label {
-    display: block;
-    margin-bottom: 7px;
-    font-weight: bold;
-    color: #444;
-}
-
-.input-group input {
-    width: 100%;
-    padding: 13px;
-    border: 1px solid #ddd;
-    border-radius: 9px;
-    outline: none;
-    font-size: 15px;
-}
-
-.input-group input:focus {
-    border-color: #764ba2;
-}
-
-button {
-    cursor: pointer;
-    border: none;
-}
-
-.main-btn {
-    width: 100%;
-    padding: 14px;
-    border-radius: 9px;
-    background: linear-gradient(120deg,#667eea,#764ba2);
-    color: white;
-    font-size: 16px;
-    font-weight: bold;
+    background: var(--bg);
+    color: var(--text);
     transition: .3s;
 }
 
-.main-btn:hover {
-    transform: translateY(-2px);
-    opacity: .9;
+body.dark {
+    --bg: #151525;
+    --card: #25253a;
+    --text: #ffffff;
 }
 
-.links {
+header {
+    background: var(--card);
+    padding: 18px 6%;
     display: flex;
     justify-content: space-between;
-    margin: 15px 0 20px;
-    font-size: 13px;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    box-shadow: 0 3px 15px #0001;
+    position: sticky;
+    top: 0;
+    z-index: 100;
 }
 
-a {
-    color: #764ba2;
+.logo {
+    font-size: 27px;
+    font-weight: bold;
+    color: var(--primary);
+}
+
+nav {
+    display: flex;
+    gap: 22px;
+}
+
+nav a {
     text-decoration: none;
-}
-
-.bottom {
-    text-align: center;
-    margin-top: 22px;
-    color: #777;
-    font-size: 14px;
-}
-
-.bottom a {
+    color: var(--text);
     font-weight: bold;
 }
 
-.social {
+nav a:hover {
+    color: var(--primary);
+}
+
+.header-actions {
     display: flex;
     gap: 10px;
-    margin-top: 20px;
+    align-items: center;
 }
 
-.social button {
-    flex: 1;
-    padding: 12px;
+.header-actions button {
+    border: none;
+    background: var(--primary);
+    color: white;
+    padding: 10px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.search {
+    padding: 11px;
     border: 1px solid #ddd;
     border-radius: 8px;
-    background: white;
-    font-weight: bold;
+    width: 180px;
 }
 
-.hidden {
-    display: none;
-}
-
-.theme {
-    position: fixed;
-    top: 20px;
-    right: 20px;
-    padding: 11px 16px;
+.hero {
+    margin: 30px 6%;
+    padding: 65px 45px;
     border-radius: 20px;
-    background: white;
-    color: #333;
-}
-
-.strength {
-    height: 5px;
-    background: #eee;
-    border-radius: 5px;
-    margin-top: 8px;
+    background: linear-gradient(120deg,#7257f5,#ff6584);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
     overflow: hidden;
 }
 
-.strength-bar {
-    width: 0;
-    height: 100%;
+.hero h1 {
+    font-size: 45px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    margin-bottom: 25px;
+    line-height: 1.6;
+}
+
+.hero button {
+    padding: 14px 25px;
+    border: none;
+    border-radius: 8px;
+    background: white;
+    color: #7257f5;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.hero img {
+    width: 38%;
+    max-height: 260px;
+    object-fit: cover;
+    border-radius: 15px;
+}
+
+.section {
+    padding: 25px 6%;
+}
+
+.section-title {
+    font-size: 28px;
+    margin-bottom: 22px;
+}
+
+.categories {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 18px;
+}
+
+.category {
+    padding: 25px;
+    text-align: center;
+    background: var(--card);
+    border-radius: 14px;
+    cursor: pointer;
     transition: .3s;
 }
 
-.dark {
-    background: #151525;
+.category:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 8px 25px #7257f544;
 }
 
-.dark .container {
-    background: #25253a;
+.category span {
+    font-size: 38px;
+}
+
+.category h3 {
+    margin-top: 12px;
+}
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 22px;
+}
+
+.product {
+    background: var(--card);
+    padding: 12px;
+    border-radius: 15px;
+    position: relative;
+    transition: .4s;
+    border: 2px solid transparent;
+}
+
+.product:hover {
+    transform: translateY(-8px);
+    border-color: #a45bff;
+    box-shadow: 0 0 10px #a45bff,
+                0 0 25px #ff658466;
+}
+
+.product img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    border-radius: 10px;
+    transition: .4s;
+}
+
+.product:hover img {
+    transform: scale(.97);
+}
+
+.product h3 {
+    margin: 13px 0 7px;
+}
+
+.price {
+    color: var(--primary);
+    font-weight: bold;
+    font-size: 20px;
+    margin-bottom: 12px;
+}
+
+.old-price {
+    text-decoration: line-through;
+    color: gray;
+    font-size: 13px;
+    margin-left: 5px;
+}
+
+.add-btn {
+    width: 100%;
+    padding: 12px;
+    background: var(--primary);
     color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
 }
 
-.dark h1,
-.dark label {
+.add-btn:hover {
+    background: var(--secondary);
+}
+
+.discount {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    background: #ff6584;
     color: white;
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 12px;
 }
 
-.dark .subtitle,
-.dark .bottom {
-    color: #bbb;
-}
-
-.dark input {
-    background: #33334b;
-    color: white;
-    border-color: #555;
-}
-
-.dark .social button {
-    background: #33334b;
-    color: white;
-}
-
-.dashboard {
+.newsletter {
+    margin: 40px 6%;
+    padding: 40px;
+    background: linear-gradient(120deg,#7257f5,#ff6584);
+    border-radius: 18px;
     text-align: center;
+    color: white;
 }
 
-.dashboard h1 {
-    color: #667eea;
-    margin-bottom: 20px;
+.newsletter input {
+    padding: 13px;
+    width: 250px;
+    border: none;
+    border-radius: 7px;
+    margin-top: 20px;
 }
 
-.dashboard p {
-    margin-bottom: 20px;
-    color: #777;
+.newsletter button {
+    padding: 13px 20px;
+    border: none;
+    background: white;
+    color: #7257f5;
+    border-radius: 7px;
+    cursor: pointer;
 }
 
-@media(max-width:450px) {
-    .container {
-        padding: 25px 20px;
-    }
+footer {
+    background: #17172b;
+    color: white;
+    text-align: center;
+    padding: 30px;
+    margin-top: 40px;
+}
+
+#cartPanel {
+    position: fixed;
+    right: -350px;
+    top: 0;
+    width: 320px;
+    height: 100%;
+    padding: 25px;
+    background: var(--card);
+    color: var(--text);
+    z-index: 200;
+    box-shadow: -5px 0 20px #0002;
+    transition: .4s;
+    overflow-y: auto;
+}
+
+#cartPanel.open {
+    right: 0;
+}
+
+.cart-item {
+    padding: 12px 0;
+    border-bottom: 1px solid #8885;
+}
+
+.cart-item button {
+    margin-left: 8px;
+    cursor: pointer;
+}
+
+.close {
+    float: right;
+    cursor: pointer;
+    font-size: 22px;
+}
+
+@media(max-width:900px) {
+    .products {grid-template-columns: repeat(2,1fr);}
+    .categories {grid-template-columns: repeat(2,1fr);}
+}
+
+@media(max-width:600px) {
+    header {justify-content: center;}
+    nav {width: 100%; justify-content: center; flex-wrap: wrap;}
+    .hero {padding: 35px 25px; flex-direction: column;}
+    .hero h1 {font-size: 32px;}
+    .hero img {width: 100%;}
+    .products {grid-template-columns: repeat(2,1fr); gap: 10px;}
+    .product img {height: 140px;}
+    .search {width: 140px;}
 }
 </style>
 </head>
 
 <body>
 
-<button class="theme" onclick="toggleTheme()">🌙 Theme</button>
+<header>
+    <div class="logo">🛍️ ShopHub</div>
 
-<div class="container" id="loginPage">
+    <nav>
+        <a href="#">Home</a>
+        <a href="#categories">Categories</a>
+        <a href="#products">Products</a>
+        <a href="#contact">Contact</a>
+    </nav>
 
-    <h1>Welcome Back 👋</h1>
-    <p class="subtitle">Login to continue</p>
+    <div class="header-actions">
+        <input class="search" id="search"
+        placeholder="Search products..." oninput="searchProducts()">
 
-    <form onsubmit="login(event)">
+        <button onclick="toggleTheme()">🌙</button>
+        <button onclick="openCart()">🛒 <span id="cartCount">0</span></button>
+    </div>
+</header>
 
-        <div class="input-group">
-            <label>Email Address</label>
-            <input type="email" id="loginEmail"
-            placeholder="Enter your email" required>
+<!-- HERO -->
+
+<section class="hero">
+    <div>
+        <h1>Discover Your<br>Favorite Products!</h1>
+        <p>Find the best products at amazing prices.<br>
+        Shop smarter. Live better.</p>
+        <button onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">
+            Shop Now →
+        </button>
+    </div>
+
+    <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=800"
+    alt="Shopping store">
+</section>
+
+<!-- CATEGORIES -->
+
+<section class="section" id="categories">
+    <h2 class="section-title">Explore Categories ✨</h2>
+
+    <div class="categories">
+        <div class="category" onclick="filterCategory('Fashion')">
+            <span>👕</span>
+            <h3>Fashion</h3>
         </div>
 
-        <div class="input-group">
-            <label>Password</label>
-            <input type="password" id="loginPassword"
-            placeholder="Enter password" required>
+        <div class="category" onclick="filterCategory('Electronics')">
+            <span>🎧</span>
+            <h3>Electronics</h3>
         </div>
 
-        <div class="links">
-            <label><input type="checkbox"> Remember me</label>
-            <a href="#" onclick="showPage('forgotPage')">
-                Forgot Password?
-            </a>
+        <div class="category" onclick="filterCategory('Shoes')">
+            <span>👟</span>
+            <h3>Shoes</h3>
         </div>
 
-        <button class="main-btn">LOGIN</button>
+        <div class="category" onclick="filterCategory('Accessories')">
+            <span>⌚</span>
+            <h3>Accessories</h3>
+        </div>
+    </div>
+</section>
+
+<!-- PRODUCTS -->
+
+<section class="section" id="products">
+    <h2 class="section-title">🔥 Trending Products</h2>
+
+    <div class="products" id="productList">
+
+        <div class="product" data-category="Fashion">
+            <span class="discount">-30%</span>
+            <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=500" alt="T-shirt">
+            <h3>Classic T-Shirt</h3>
+            <div class="price">₹499 <span class="old-price">₹699</span></div>
+            <button class="add-btn" onclick="addCart('Classic T-Shirt',499)">Add to Cart</button>
+        </div>
+
+        <div class="product" data-category="Electronics">
+            <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500" alt="Headphones">
+            <h3>Wireless Headphones</h3>
+            <div class="price">₹1,499</div>
+            <button class="add-btn" onclick="addCart('Wireless Headphones',1499)">Add to Cart</button>
+        </div>
+
+        <div class="product" data-category="Shoes">
+            <span class="discount">HOT</span>
+            <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500" alt="Shoes">
+            <h3>Sport Sneakers</h3>
+            <div class="price">₹1,999</div>
+            <button class="add-btn" onclick="addCart('Sport Sneakers',1999)">Add to Cart</button>
+        </div>
+
+        <div class="product" data-category="Accessories">
+            <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500" alt="Watch">
+            <h3>Luxury Watch</h3>
+            <div class="price">₹2,499</div>
+            <button class="add-btn" onclick="addCart('Luxury Watch',2499)">Add to Cart</button>
+        </div>
+
+        <div class="product" data-category="Fashion">
+            <img src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=500" alt="Bag">
+            <h3>Stylish Handbag</h3>
+            <div class="price">₹999</div>
+            <button class="add-btn" onclick="addCart('Stylish Handbag',999)">Add to Cart</button>
+        </div>
+
+        <div class="product" data-category="Electronics">
+            <img src="https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?w=500" alt="Phone">
+            <h3>Smartphone</h3>
+            <div class="price">₹14,999</div>
+            <button class="add-btn" onclick="addCart('Smartphone',14999)">Add to Cart</button>
+        </div>
+
+        <div class="product" data-category="Shoes">
+            <img src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=500" alt="Shoes">
+            <h3>Fashion Shoes</h3>
+            <div class="price">₹1,299</div>
+            <button class="add-btn" onclick="addCart('Fashion Shoes',1299)">Add to Cart</button>
+        </div>
+
+        <div class="product" data-category="Accessories">
+            <img src="https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=500" alt="Watch">
+            <h3>Classic Watch</h3>
+            <div class="price">₹1,799</div>
+            <button class="add-btn" onclick="addCart('Classic Watch',1799)">Add to Cart</button>
+        </div>
+
+    </div>
+</section>
+
+<!-- NEWSLETTER -->
+
+<section class="newsletter" id="contact">
+    <h2>Join Our Newsletter 💌</h2>
+    <p>Get updates about new products and offers!</p>
+
+    <form onsubmit="subscribe(event)">
+        <input type="email" placeholder="Enter your email" required>
+        <button type="submit">Subscribe</button>
     </form>
+</section>
 
-    <div class="social">
-        <button type="button" onclick="alert('Connect Google authentication to enable this feature')">Google</button>
-        <button type="button" onclick="alert('Connect Facebook authentication to enable this feature')">Facebook</button>
-    </div>
+<footer>
+    <h2>🛍️ ShopHub</h2>
+    <p>Shop smarter. Live better.</p>
+    <p>© 2026 ShopHub. All Rights Reserved.</p>
+</footer>
 
-    <div class="bottom">
-        Don't have an account?
-        <a href="#" onclick="showPage('registerPage')">Register Now</a>
-    </div>
+<!-- CART -->
 
-</div>
-
-<!-- REGISTER PAGE -->
-
-<div class="container hidden" id="registerPage">
-
-    <h1>Create Account 🚀</h1>
-    <p class="subtitle">Join us today!</p>
-
-    <form onsubmit="register(event)">
-
-        <div class="input-group">
-            <label>Full Name</label>
-            <input type="text" id="name"
-            placeholder="Your name" required>
-        </div>
-
-        <div class="input-group">
-            <label>Email</label>
-            <input type="email" id="regEmail"
-            placeholder="Your email" required>
-        </div>
-
-        <div class="input-group">
-            <label>Password</label>
-            <input type="password" id="regPassword"
-            placeholder="Create password" minlength="8"
-            oninput="checkStrength()" required>
-            <div class="strength">
-                <div class="strength-bar" id="strengthBar"></div>
-            </div>
-            <small id="strengthText"></small>
-        </div>
-
-        <div class="input-group">
-            <label>Confirm Password</label>
-            <input type="password" id="confirmPassword"
-            placeholder="Confirm password" required>
-        </div>
-
-        <button class="main-btn">CREATE ACCOUNT</button>
-
-    </form>
-
-    <div class="bottom">
-        Already have an account?
-        <a href="#" onclick="showPage('loginPage')">Login</a>
-    </div>
-
-</div>
-
-<!-- FORGOT PASSWORD PAGE -->
-
-<div class="container hidden" id="forgotPage">
-
-    <h1>Forgot Password?</h1>
-    <p class="subtitle">Enter your email to request a reset.</p>
-
-    <form onsubmit="forgot(event)">
-        <div class="input-group">
-            <label>Email Address</label>
-            <input type="email" id="forgotEmail"
-            placeholder="Enter your email" required>
-        </div>
-
-        <button class="main-btn">RESET PASSWORD</button>
-    </form>
-
-    <div class="bottom">
-        <a href="#" onclick="showPage('loginPage')">Back to Login</a>
-    </div>
-
-</div>
-
-<!-- DASHBOARD PAGE -->
-
-<div class="container hidden dashboard" id="dashboard">
-
-    <h1>🎉 Welcome!</h1>
-    <p id="welcomeText">You are logged in.</p>
-
-    <h2>My Dashboard</h2>
-    <p>Welcome to your personal account.</p>
-
-    <button class="main-btn" onclick="logout()">LOGOUT</button>
-
+<div id="cartPanel">
+    <span class="close" onclick="closeCart()">✖</span>
+    <h2>🛒 My Cart</h2>
+    <br>
+    <div id="cartItems"></div>
+    <h3 id="total">Total: ₹0</h3>
+    <br>
+    <button class="add-btn" onclick="checkout()">Checkout</button>
 </div>
 
 <script>
 
-function showPage(pageId) {
-    document.querySelectorAll('.container').forEach(page => {
-        page.classList.add('hidden');
-    });
-
-    document.getElementById(pageId).classList.remove('hidden');
-}
+let cart = [];
 
 function toggleTheme() {
     document.body.classList.toggle('dark');
 }
 
-function login(event) {
+function addCart(name, price) {
+    const existing = cart.find(item => item.name === name);
+
+    if(existing) {
+        existing.quantity++;
+    } else {
+        cart.push({name,price,quantity:1});
+    }
+
+    updateCart();
+}
+
+function updateCart() {
+    let count = 0;
+    let total = 0;
+
+    document.getElementById('cartItems').innerHTML =
+        cart.map((item,index) => {
+            count += item.quantity;
+            total += item.price * item.quantity;
+
+            return `
+            <div class="cart-item">
+                <b>${item.name}</b><br>
+                ₹${item.price} × ${item.quantity}
+                <button onclick="removeCart(${index})">Remove</button>
+            </div>`;
+        }).join('');
+
+    document.getElementById('cartCount').innerText = count;
+    document.getElementById('total').innerText = 'Total: ₹' + total;
+}
+
+function removeCart(index) {
+    cart.splice(index,1);
+    updateCart();
+}
+
+function openCart() {
+    document.getElementById('cartPanel').classList.add('open');
+}
+
+function closeCart() {
+    document.getElementById('cartPanel').classList.remove('open');
+}
+
+function searchProducts() {
+    let value = document.getElementById('search').value.toLowerCase();
+
+    document.querySelectorAll('.product').forEach(product => {
+        product.style.display =
+            product.innerText.toLowerCase().includes(value)
+            ? '' : 'none';
+    });
+}
+
+function filterCategory(category) {
+    document.getElementById('search').value = '';
+
+    document.querySelectorAll('.product').forEach(product => {
+        product.style.display =
+            product.dataset.category === category ? '' : 'none';
+    });
+
+    document.getElementById('products').scrollIntoView({
+        behavior:'smooth'
+    });
+}
+
+function subscribe(event) {
     event.preventDefault();
+    alert('Thank you for subscribing!');
+    event.target.reset();
+}
 
-    const email = document.getElementById('loginEmail').value;
-    const password = document.getElementById('loginPassword').value;
-
-    if(password.length < 8) {
-        alert("Password must contain at least 8 characters");
+function checkout() {
+    if(cart.length === 0) {
+        alert('Your cart is empty!');
         return;
     }
 
-    // Front-end demonstration only.
-    document.getElementById('welcomeText').innerText =
-        "Welcome, " + email;
-
-    showPage('dashboard');
-}
-
-function register(event) {
-    event.preventDefault();
-
-    const password = document.getElementById('regPassword').value;
-    const confirm = document.getElementById('confirmPassword').value;
-
-    if(password !== confirm) {
-        alert("Passwords do not match!");
-        return;
-    }
-
-    alert("Registration form completed! Connect a backend to create your account.");
-    showPage('loginPage');
-}
-
-function forgot(event) {
-    event.preventDefault();
-    alert("Password reset requires a connected email service.");
-}
-
-function logout() {
-    showPage('loginPage');
-}
-
-function checkStrength() {
-    const password = document.getElementById('regPassword').value;
-    const bar = document.getElementById('strengthBar');
-    const text = document.getElementById('strengthText');
-
-    let score = 0;
-
-    if(password.length >= 8) score++;
-    if(/[A-Z]/.test(password)) score++;
-    if(/[0-9]/.test(password)) score++;
-    if(/[^A-Za-z0-9]/.test(password)) score++;
-
-    const colors = ['#ddd','#ff4444','#ff9800','#2196f3','#4caf50'];
-    const labels = ['','Weak','Medium','Good','Strong'];
-
-    bar.style.width = (score * 25) + '%';
-    bar.style.background = colors[score];
-    text.innerText = labels[score];
+    alert('Demo checkout! Connect a payment gateway to accept payments.');
 }
 
 </script>
