@@ -4,7 +4,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Login Page</title>
+<title>Modern Login Website</title>
+
 <style>
 * {
     margin: 0;
@@ -16,147 +17,417 @@
 body {
     min-height: 100vh;
     display: flex;
-    justify-content: center;
     align-items: center;
-    background: linear-gradient(135deg, #667eea, #764ba2);
+    justify-content: center;
+    background: linear-gradient(120deg,#667eea,#764ba2,#ff758c);
+    background-size: 300% 300%;
+    animation: bg 10s infinite alternate;
+    padding: 20px;
+    transition: 0.3s;
 }
 
-.login-box {
-    width: 360px;
-    padding: 40px 35px;
+@keyframes bg {
+    0% {background-position: 0% 50%;}
+    100% {background-position: 100% 50%;}
+}
+
+.container {
+    width: 400px;
+    max-width: 100%;
+    padding: 35px;
+    border-radius: 20px;
     background: white;
-    border-radius: 18px;
-    box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+    box-shadow: 0 15px 40px #0003;
+    animation: appear 0.6s ease;
 }
 
-.login-box h2 {
+@keyframes appear {
+    from {opacity: 0; transform: translateY(30px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+
+h1 {
     text-align: center;
-    font-size: 30px;
-    color: #333;
     margin-bottom: 10px;
+    color: #333;
 }
 
-.login-box p {
+.subtitle {
     text-align: center;
     color: #888;
-    margin-bottom: 30px;
+    margin-bottom: 25px;
 }
 
-.input-box {
-    margin-bottom: 20px;
+.input-group {
+    margin-bottom: 18px;
 }
 
-.input-box label {
+.input-group label {
     display: block;
-    margin-bottom: 8px;
-    color: #444;
+    margin-bottom: 7px;
     font-weight: bold;
+    color: #444;
 }
 
-.input-box input {
+.input-group input {
     width: 100%;
     padding: 13px;
     border: 1px solid #ddd;
-    border-radius: 8px;
+    border-radius: 9px;
     outline: none;
     font-size: 15px;
 }
 
-.input-box input:focus {
-    border-color: #667eea;
-    box-shadow: 0 0 5px #667eea55;
+.input-group input:focus {
+    border-color: #764ba2;
 }
 
-.options {
+button {
+    cursor: pointer;
+    border: none;
+}
+
+.main-btn {
+    width: 100%;
+    padding: 14px;
+    border-radius: 9px;
+    background: linear-gradient(120deg,#667eea,#764ba2);
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    transition: .3s;
+}
+
+.main-btn:hover {
+    transform: translateY(-2px);
+    opacity: .9;
+}
+
+.links {
     display: flex;
     justify-content: space-between;
+    margin: 15px 0 20px;
     font-size: 13px;
-    margin-bottom: 25px;
 }
 
-.options a {
-    color: #667eea;
+a {
+    color: #764ba2;
     text-decoration: none;
 }
 
-.login-btn {
-    width: 100%;
-    padding: 14px;
-    border: none;
-    border-radius: 8px;
-    background: linear-gradient(135deg, #667eea, #764ba2);
-    color: white;
-    font-size: 17px;
-    font-weight: bold;
-    cursor: pointer;
-    transition: 0.3s;
-}
-
-.login-btn:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 6px 15px #667eea55;
-}
-
-.signup {
+.bottom {
     text-align: center;
-    margin-top: 25px;
+    margin-top: 22px;
+    color: #777;
     font-size: 14px;
 }
 
-.signup a {
-    color: #667eea;
+.bottom a {
     font-weight: bold;
-    text-decoration: none;
+}
+
+.social {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.social button {
+    flex: 1;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background: white;
+    font-weight: bold;
+}
+
+.hidden {
+    display: none;
+}
+
+.theme {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    padding: 11px 16px;
+    border-radius: 20px;
+    background: white;
+    color: #333;
+}
+
+.strength {
+    height: 5px;
+    background: #eee;
+    border-radius: 5px;
+    margin-top: 8px;
+    overflow: hidden;
+}
+
+.strength-bar {
+    width: 0;
+    height: 100%;
+    transition: .3s;
+}
+
+.dark {
+    background: #151525;
+}
+
+.dark .container {
+    background: #25253a;
+    color: white;
+}
+
+.dark h1,
+.dark label {
+    color: white;
+}
+
+.dark .subtitle,
+.dark .bottom {
+    color: #bbb;
+}
+
+.dark input {
+    background: #33334b;
+    color: white;
+    border-color: #555;
+}
+
+.dark .social button {
+    background: #33334b;
+    color: white;
+}
+
+.dashboard {
+    text-align: center;
+}
+
+.dashboard h1 {
+    color: #667eea;
+    margin-bottom: 20px;
+}
+
+.dashboard p {
+    margin-bottom: 20px;
+    color: #777;
+}
+
+@media(max-width:450px) {
+    .container {
+        padding: 25px 20px;
+    }
 }
 </style>
 </head>
 
 <body>
 
-<div class="login-box">
-    <h2>Welcome Back!</h2>
-    <p>Please login to your account</p>
+<button class="theme" onclick="toggleTheme()">🌙 Theme</button>
+
+<div class="container" id="loginPage">
+
+    <h1>Welcome Back 👋</h1>
+    <p class="subtitle">Login to continue</p>
 
     <form onsubmit="login(event)">
-        <div class="input-box">
+
+        <div class="input-group">
             <label>Email Address</label>
-            <input type="email" id="email"
-                   placeholder="Enter your email" required>
+            <input type="email" id="loginEmail"
+            placeholder="Enter your email" required>
         </div>
 
-        <div class="input-box">
+        <div class="input-group">
             <label>Password</label>
-            <input type="password" id="password"
-                   placeholder="Enter your password" required>
+            <input type="password" id="loginPassword"
+            placeholder="Enter password" required>
         </div>
 
-        <div class="options">
-            <label>
-                <input type="checkbox"> Remember me
-            </label>
-            <a href="#">Forgot Password?</a>
+        <div class="links">
+            <label><input type="checkbox"> Remember me</label>
+            <a href="#" onclick="showPage('forgotPage')">
+                Forgot Password?
+            </a>
         </div>
 
-        <button type="submit" class="login-btn">
-            Login
-        </button>
+        <button class="main-btn">LOGIN</button>
     </form>
 
-    <div class="signup">
-        Don't have an account?
-        <a href="#">Sign Up</a>
+    <div class="social">
+        <button type="button" onclick="alert('Connect Google authentication to enable this feature')">Google</button>
+        <button type="button" onclick="alert('Connect Facebook authentication to enable this feature')">Facebook</button>
     </div>
+
+    <div class="bottom">
+        Don't have an account?
+        <a href="#" onclick="showPage('registerPage')">Register Now</a>
+    </div>
+
+</div>
+
+<!-- REGISTER PAGE -->
+
+<div class="container hidden" id="registerPage">
+
+    <h1>Create Account 🚀</h1>
+    <p class="subtitle">Join us today!</p>
+
+    <form onsubmit="register(event)">
+
+        <div class="input-group">
+            <label>Full Name</label>
+            <input type="text" id="name"
+            placeholder="Your name" required>
+        </div>
+
+        <div class="input-group">
+            <label>Email</label>
+            <input type="email" id="regEmail"
+            placeholder="Your email" required>
+        </div>
+
+        <div class="input-group">
+            <label>Password</label>
+            <input type="password" id="regPassword"
+            placeholder="Create password" minlength="8"
+            oninput="checkStrength()" required>
+            <div class="strength">
+                <div class="strength-bar" id="strengthBar"></div>
+            </div>
+            <small id="strengthText"></small>
+        </div>
+
+        <div class="input-group">
+            <label>Confirm Password</label>
+            <input type="password" id="confirmPassword"
+            placeholder="Confirm password" required>
+        </div>
+
+        <button class="main-btn">CREATE ACCOUNT</button>
+
+    </form>
+
+    <div class="bottom">
+        Already have an account?
+        <a href="#" onclick="showPage('loginPage')">Login</a>
+    </div>
+
+</div>
+
+<!-- FORGOT PASSWORD PAGE -->
+
+<div class="container hidden" id="forgotPage">
+
+    <h1>Forgot Password?</h1>
+    <p class="subtitle">Enter your email to request a reset.</p>
+
+    <form onsubmit="forgot(event)">
+        <div class="input-group">
+            <label>Email Address</label>
+            <input type="email" id="forgotEmail"
+            placeholder="Enter your email" required>
+        </div>
+
+        <button class="main-btn">RESET PASSWORD</button>
+    </form>
+
+    <div class="bottom">
+        <a href="#" onclick="showPage('loginPage')">Back to Login</a>
+    </div>
+
+</div>
+
+<!-- DASHBOARD PAGE -->
+
+<div class="container hidden dashboard" id="dashboard">
+
+    <h1>🎉 Welcome!</h1>
+    <p id="welcomeText">You are logged in.</p>
+
+    <h2>My Dashboard</h2>
+    <p>Welcome to your personal account.</p>
+
+    <button class="main-btn" onclick="logout()">LOGOUT</button>
+
 </div>
 
 <script>
+
+function showPage(pageId) {
+    document.querySelectorAll('.container').forEach(page => {
+        page.classList.add('hidden');
+    });
+
+    document.getElementById(pageId).classList.remove('hidden');
+}
+
+function toggleTheme() {
+    document.body.classList.toggle('dark');
+}
+
 function login(event) {
     event.preventDefault();
 
-    const email = document.getElementById("email").value;
-    const password = document.getElementById("password").value;
+    const email = document.getElementById('loginEmail').value;
+    const password = document.getElementById('loginPassword').value;
 
-    alert("Login form submitted for: " + email);
+    if(password.length < 8) {
+        alert("Password must contain at least 8 characters");
+        return;
+    }
+
+    // Front-end demonstration only.
+    document.getElementById('welcomeText').innerText =
+        "Welcome, " + email;
+
+    showPage('dashboard');
 }
+
+function register(event) {
+    event.preventDefault();
+
+    const password = document.getElementById('regPassword').value;
+    const confirm = document.getElementById('confirmPassword').value;
+
+    if(password !== confirm) {
+        alert("Passwords do not match!");
+        return;
+    }
+
+    alert("Registration form completed! Connect a backend to create your account.");
+    showPage('loginPage');
+}
+
+function forgot(event) {
+    event.preventDefault();
+    alert("Password reset requires a connected email service.");
+}
+
+function logout() {
+    showPage('loginPage');
+}
+
+function checkStrength() {
+    const password = document.getElementById('regPassword').value;
+    const bar = document.getElementById('strengthBar');
+    const text = document.getElementById('strengthText');
+
+    let score = 0;
+
+    if(password.length >= 8) score++;
+    if(/[A-Z]/.test(password)) score++;
+    if(/[0-9]/.test(password)) score++;
+    if(/[^A-Za-z0-9]/.test(password)) score++;
+
+    const colors = ['#ddd','#ff4444','#ff9800','#2196f3','#4caf50'];
+    const labels = ['','Weak','Medium','Good','Strong'];
+
+    bar.style.width = (score * 25) + '%';
+    bar.style.background = colors[score];
+    text.innerText = labels[score];
+}
+
 </script>
 
 </body>
